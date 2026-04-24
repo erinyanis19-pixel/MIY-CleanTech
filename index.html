@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIY CleanTech — Smart Cleaning for Smarter Pools</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #E8F4FD;
+    --sky-mid: #C5E3F7;
+    --sky-light: #F0F8FF;
+    --blue: #1565C0;
+    --blue-mid: #1E88E5;
+    --blue-bright: #29B6F6;
+    --blue-pale: #90CAF9;
+    --navy: #0D3B6E;
+    --white: #FFFFFF;
+    --text-dark: #0D2B4E;
+    --text-mid: #2C5F8A;
+    --text-light: #5A8AB0;
+    --glass: rgba(255,255,255,0.6);
+    --glass-border: rgba(21,101,192,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(21,101,192,0.1);
+    box-shadow: 0 2px 20px rgba(21,101,192,0.07);
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-svg { width: 52px; height: 52px; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-text .miy {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-bright) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  .logo-text .cleantech { font-size: 11px; font-weight: 500; letter-spacing: 3px; color: var(--blue-mid); text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 13px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; transition: color .3s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: linear-gradient(135deg, var(--blue), var(--blue-bright)) !important; color: white !important; padding: 10px 26px; border-radius: 50px; font-weight: 500 !important; box-shadow: 0 4px 16px rgba(21,101,192,0.25); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden; padding: 120px 60px 80px;
+    background: linear-gradient(160deg, #FFFFFF 0%, #EBF6FE 35%, #C8E9F7 70%, #A8D8F0 100%);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 50% at 75% 30%, rgba(144,202,249,0.5) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 60% at 15% 75%, rgba(197,227,247,0.5) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 35% at 50% 5%, rgba(255,255,255,0.95) 0%, transparent 55%);
+  }
+
+  .water-rings { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); width: 680px; height: 680px; z-index: 1; }
+  .ring { position: absolute; border-radius: 50%; border: 1.5px solid rgba(21,101,192,0.18); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse-ring 4s ease-out infinite; }
+  .ring:nth-child(1) { width: 280px; height: 280px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 420px; height: 420px; animation-delay: 0.9s; }
+  .ring:nth-child(3) { width: 560px; height: 560px; animation-delay: 1.8s; }
+  .ring:nth-child(4) { width: 680px; height: 680px; animation-delay: 2.7s; }
+  @keyframes pulse-ring { 0%{opacity:0.7;} 100%{opacity:0;} }
+
+  .hero-robot { position: absolute; right: 150px; top: 50%; transform: translateY(-50%); z-index: 2; width: 340px; height: 340px; display: flex; align-items: center; justify-content: center; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(-50%) translateY(0);} 50%{transform:translateY(-50%) translateY(-18px);} }
+
+  .hero-content { position: relative; z-index: 3; max-width: 560px; }
+
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.88); border: 1px solid rgba(21,101,192,0.2); border-radius: 50px; padding: 6px 16px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 32px; box-shadow: 0 2px 12px rgba(21,101,192,0.1); animation: fadeUp 0.8s ease both; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-bright); animation: blink 1.5s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 8vw, 110px); line-height: 0.92; letter-spacing: 2px; margin-bottom: 8px; color: var(--navy); animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-title .accent { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+  .hero-slogan { font-size: 14px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--text-light); margin-bottom: 28px; animation: fadeUp 0.8s 0.25s ease both; }
+  .hero-desc { font-size: 17px; font-weight: 300; line-height: 1.7; color: var(--text-mid); margin-bottom: 44px; animation: fadeUp 0.8s 0.35s ease both; }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+  .btn-primary { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%); color: white; padding: 15px 36px; border-radius: 50px; font-size: 14px; font-weight: 500; text-decoration: none; box-shadow: 0 8px 30px rgba(21,101,192,0.3); transition: transform .3s, box-shadow .3s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(21,101,192,0.45); }
+  .btn-ghost { background: rgba(255,255,255,0.82); border: 1.5px solid rgba(21,101,192,0.22); color: var(--blue); padding: 15px 36px; border-radius: 50px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .3s, box-shadow .3s; display: inline-block; box-shadow: 0 2px 12px rgba(21,101,192,0.08); }
+  .btn-ghost:hover { border-color: var(--blue); box-shadow: 0 6px 20px rgba(21,101,192,0.15); }
+
+  .hero-stats { position: absolute; bottom: 60px; left: 60px; z-index: 3; display: flex; gap: 60px; animation: fadeUp 0.8s 0.6s ease both; }
+  .stat-item { text-align: left; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; background: linear-gradient(135deg, var(--navy), var(--blue-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ── WHY SECTION ── */
+  .why-section { background: linear-gradient(180deg, #EAF5FD 0%, #F5FBFF 100%); padding: 110px 60px; text-align: center; }
+
+  .section-label { display: inline-block; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--blue-mid); font-weight: 600; margin-bottom: 20px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 5vw, 72px); letter-spacing: 2px; line-height: 1; margin-bottom: 60px; color: var(--navy); }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .pillar { background: var(--white); border: 1px solid rgba(21,101,192,0.1); border-radius: 20px; padding: 44px 28px; text-align: center; transition: transform .3s, box-shadow .3s; box-shadow: 0 4px 20px rgba(21,101,192,0.05); position: relative; overflow: hidden; }
+  .pillar::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); transform: scaleX(0); transition: transform .4s; border-radius: 0 0 20px 20px; }
+  .pillar:hover::after { transform: scaleX(1); }
+  .pillar:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(21,101,192,0.13); }
+  .pillar-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+  .pillar h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--navy); margin-bottom: 12px; }
+  .pillar p { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--text-light); }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--white); padding: 120px 60px; }
+  .products-header { text-align: center; margin-bottom: 80px; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+
+  .product-card { position: relative; background: var(--white); border: 1.5px solid rgba(21,101,192,0.1); border-radius: 28px; padding: 48px 36px 40px; overflow: hidden; transition: transform .4s, box-shadow .4s; box-shadow: 0 4px 24px rgba(21,101,192,0.06); }
+  .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); border-radius: 28px 28px 0 0; }
+  .product-card:hover { transform: translateY(-10px); box-shadow: 0 32px 70px rgba(21,101,192,0.15), 0 0 0 1.5px rgba(41,182,246,0.25); }
+  .product-card.featured { background: linear-gradient(160deg, #EAF5FD 0%, #FFFFFF 60%); border-color: rgba(21,101,192,0.2); box-shadow: 0 8px 32px rgba(21,101,192,0.1); }
+
+  .card-number { font-family: 'Bebas Neue', sans-serif; font-size: 100px; line-height: 1; position: absolute; top: -20px; right: 24px; color: rgba(21,101,192,0.05); pointer-events: none; letter-spacing: -4px; }
+
+  .card-badge { display: inline-block; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; padding: 5px 14px; border-radius: 50px; margin-bottom: 28px; }
+  .badge-essential { background: #EFF6FF; color: var(--blue); border: 1px solid rgba(21,101,192,0.2); }
+  .badge-smart { background: #E0F2FE; color: #0369A1; border: 1px solid rgba(3,105,161,0.2); }
+  .badge-premium { background: #F0F9FF; color: #0284C7; border: 1px solid rgba(2,132,199,0.2); }
+
+  .card-robot-icon { width: 80px; height: 55px; margin-bottom: 24px; }
+  .product-name { font-family: 'Bebas Neue', sans-serif; font-size: 38px; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; color: var(--navy); }
+  .product-tagline { font-size: 13px; font-weight: 400; color: var(--blue-mid); margin-bottom: 20px; }
+  .product-desc { font-size: 14px; font-weight: 300; line-height: 1.75; color: var(--text-light); margin-bottom: 28px; min-height: 80px; }
+
+  .features-list { list-style: none; margin-bottom: 36px; }
+  .features-list li { font-size: 13px; font-weight: 400; color: var(--text-mid); padding: 8px 0; border-bottom: 1px solid rgba(21,101,192,0.06); display: flex; align-items: center; gap: 10px; }
+  .features-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-bright); flex-shrink: 0; }
+
+  .card-price { margin-bottom: 24px; }
+  .price-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+  .price-value { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 1px; line-height: 1; background: linear-gradient(135deg, var(--navy), var(--blue-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .price-note { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  .card-cta { display: block; text-align: center; background: linear-gradient(135deg, var(--blue), var(--blue-bright)); color: white; padding: 13px; border-radius: 50px; font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity .3s, transform .3s; box-shadow: 0 4px 16px rgba(21,101,192,0.2); }
+  .card-cta:hover { opacity: 0.88; transform: scale(1.02); }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: linear-gradient(180deg, #F5FBFF 0%, #EAF5FD 100%); padding: 120px 60px; }
+  .how-header { text-align: center; margin-bottom: 80px; }
+
+  .how-steps { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; gap: 0; position: relative; }
+  .how-steps::before { content: ''; position: absolute; top: 40px; left: 12.5%; right: 12.5%; height: 1.5px; background: linear-gradient(90deg, transparent, var(--blue-pale), var(--blue-pale), transparent); }
+
+  .step { text-align: center; padding: 0 24px; }
+  .step-num { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-bright)); display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: white; box-shadow: 0 8px 24px rgba(21,101,192,0.25); }
+  .step h3 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--navy); margin-bottom: 12px; }
+  .step p { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--text-light); }
+
+  /* ── CTA BANNER ── */
+  .cta-section { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--blue-bright) 100%); padding: 120px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 900px; height: 900px; background: radial-gradient(ellipse, rgba(255,255,255,0.08) 0%, transparent 65%); pointer-events: none; }
+
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 600; display: inline-block; margin-bottom: 20px; }
+  .cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 7vw, 96px); letter-spacing: 2px; line-height: 1; margin-bottom: 24px; color: white; }
+  .cta-title .accent2 { background: linear-gradient(135deg, #FFFFFF, #81D4FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.72); margin-bottom: 48px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-white { background: white; color: var(--blue); padding: 15px 36px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: transform .3s, box-shadow .3s; display: inline-block; }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.2); }
+  .btn-ghost-white { background: transparent; border: 1.5px solid rgba(255,255,255,0.45); color: white; padding: 15px 36px; border-radius: 50px; font-size: 14px; font-weight: 400; text-decoration: none; transition: border-color .3s, background .3s; display: inline-block; }
+  .btn-ghost-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 60px 60px 40px; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; flex-wrap: wrap; gap: 40px; }
+  .footer-tagline { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-top: 8px; }
+  .footer-nav { display: flex; gap: 60px; flex-wrap: wrap; }
+  .footer-col h4 { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--blue-bright); font-weight: 600; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { text-decoration: none; font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.42); transition: color .3s; }
+  .footer-col a:hover { color: var(--blue-pale); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.22); }
+  .footer-socials { display: flex; gap: 20px; }
+  .footer-socials a { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.28); text-decoration: none; transition: color .3s; }
+  .footer-socials a:hover { color: var(--blue-pale); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; } .hero { padding: 100px 30px 120px; } .hero-robot { right: 20px; } .hero-stats { left: 30px; gap: 32px; } .products-grid { grid-template-columns: repeat(2, 1fr); } .pillars { grid-template-columns: repeat(2, 1fr); } .how-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; } .how-steps::before { display: none; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; } .nav-links { display: none; } .hero { padding: 100px 24px 100px; } .hero-robot, .water-rings { display: none; } .products-grid, .how-steps { grid-template-columns: 1fr; } .pillars { grid-template-columns: 1fr 1fr; } .products-section, .why-section, .how-section, .cta-section { padding: 80px 24px; } footer { padding: 48px 24px 32px; } .footer-top, .footer-bottom { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="logo-svg" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="34" r="30" stroke="url(#nl1)" stroke-width="2.5"/>
+      <path d="M12 58 Q25 52 40 58 Q55 64 68 58" stroke="#29B6F6" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M16 63 Q28 57 40 63 Q52 69 64 63" stroke="#1565C0" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <rect x="26" y="26" width="28" height="16" rx="5" fill="url(#nl2)"/>
+      <rect x="20" y="35" width="40" height="8" rx="3" fill="#1565C0" opacity="0.55"/>
+      <rect x="23" y="42" width="14" height="5" rx="2.5" fill="#0D3B6E"/>
+      <rect x="43" y="42" width="14" height="5" rx="2.5" fill="#0D3B6E"/>
+      <path d="M40 26 Q50 18 54 12" stroke="#29B6F6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="70" cy="60" r="3" fill="#29B6F6" opacity="0.65"/>
+      <defs>
+        <linearGradient id="nl1" x1="10" y1="4" x2="70" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#1565C0"/><stop offset="1" stop-color="#29B6F6"/></linearGradient>
+        <linearGradient id="nl2" x1="26" y1="26" x2="54" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#E3F2FD"/><stop offset="1" stop-color="#90CAF9"/></linearGradient>
+      </defs>
+    </svg>
+    <div class="logo-text"><span class="miy">MIY</span><span class="cleantech">CleanTech</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="water-rings">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+
+  <div class="hero-robot">
+    <svg width="280" height="210" viewBox="0 0 280 210" fill="none">
+      <ellipse cx="140" cy="172" rx="100" ry="18" fill="rgba(21,101,192,0.1)"/>
+      <rect x="65" y="75" width="150" height="72" rx="18" fill="url(#hrb1)"/>
+      <rect x="65" y="75" width="150" height="72" rx="18" stroke="rgba(21,101,192,0.18)" stroke-width="1.5"/>
+      <rect x="85" y="86" width="110" height="32" rx="8" fill="rgba(13,59,110,0.1)"/>
+      <rect x="98" y="93" width="22" height="16" rx="4" fill="#29B6F6" opacity="0.9"/>
+      <circle cx="140" cy="101" r="8" fill="#1565C0" opacity="0.4"/>
+      <circle cx="140" cy="101" r="3.5" fill="#1E88E5"/>
+      <rect x="45" y="128" width="66" height="24" rx="12" fill="#0D3B6E"/>
+      <rect x="169" y="128" width="66" height="24" rx="12" fill="#0D3B6E"/>
+      <circle cx="62" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <circle cx="78" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <circle cx="94" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <circle cx="176" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <circle cx="192" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <circle cx="208" cy="140" r="7" fill="#1565C0" opacity="0.75"/>
+      <path d="M185 78 Q216 44 234 22" stroke="#29B6F6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="234" cy="22" r="6" fill="#29B6F6" opacity="0.8"/>
+      <ellipse cx="140" cy="162" rx="110" ry="12" stroke="rgba(21,101,192,0.18)" stroke-width="1" fill="none"/>
+      <ellipse cx="140" cy="162" rx="75" ry="8" stroke="rgba(21,101,192,0.12)" stroke-width="1" fill="none"/>
+      <defs>
+        <linearGradient id="hrb1" x1="65" y1="75" x2="215" y2="147" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#E8F4FD"/><stop offset="1" stop-color="#BBDEFB"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>Smart Pool Automation</div>
+    <h1 class="hero-title">Clean<br><span class="accent">Pools.</span><br>Zero Effort.</h1>
+    <p class="hero-slogan">Smart cleaning for smarter pools</p>
+    <p class="hero-desc">Three fully automated robots, one perfect pool.<br>No manual input. No guesswork. Just crystal-clear water, every single day.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Robots</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Automated</div></div>
+    <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Active</div></div>
+  </div>
+</section>
+
+<!-- Wave transition -->
+<div style="height:70px;overflow:hidden;background:linear-gradient(to bottom,#A8D8F0,#EAF5FD);">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" style="display:block;width:100%;height:70px;">
+    <path d="M0,35 C360,70 1080,0 1440,35 L1440,70 L0,70 Z" fill="#EAF5FD"/>
+  </svg>
+</div>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <p class="section-label reveal">Why MIY CleanTech</p>
+  <h2 class="section-title reveal">Built Different.<br>Built Better.</h2>
+  <div class="pillars">
+    <div class="pillar reveal"><span class="pillar-icon">🤖</span><h3>Fully Automated</h3><p>Every robot operates independently with zero human input required. Set it once, enjoy forever.</p></div>
+    <div class="pillar reveal"><span class="pillar-icon">⚡</span><h3>Fast & Efficient</h3><p>Our robots deliver rapid results. No waiting, no delays — just clean water at maximum speed.</p></div>
+    <div class="pillar reveal"><span class="pillar-icon">🔧</span><h3>Low Maintenance</h3><p>Designed to run with minimal upkeep. Less servicing, less hassle — more time enjoying your pool.</p></div>
+    <div class="pillar reveal"><span class="pillar-icon">💡</span><h3>Smart Technology</h3><p>Intelligent sensing and auto-regulation keep your pool at its best in any conditions.</p></div>
+  </div>
+</section>
+
+<!-- Wave transition -->
+<div style="height:60px;overflow:hidden;background:#F5FBFF;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+    <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header">
+    <p class="section-label reveal">Our Range</p>
+    <h2 class="section-title reveal">Three Robots.<br><span style="background:linear-gradient(135deg,var(--blue),var(--blue-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">One Perfect Pool.</span></h2>
+    <p class="reveal" style="font-size:15px;font-weight:300;color:var(--text-light);max-width:500px;margin:0 auto;line-height:1.7;">Choose your level of automation — from essential cleaning to full smart pool management.</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- U CLEAN -->
+    <div class="product-card reveal">
+      <span class="card-number">01</span>
+      <span class="card-badge badge-essential">Essential</span>
+      <svg class="card-robot-icon" viewBox="0 0 80 55" fill="none">
+        <rect x="15" y="10" width="50" height="28" rx="7" fill="url(#cr1)"/>
+        <rect x="8" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <rect x="52" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <path d="M52 12 Q62 4 68 0" stroke="#29B6F6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="22" y="18" width="36" height="10" rx="3" fill="rgba(13,59,110,0.1)"/>
+        <defs><linearGradient id="cr1" x1="15" y1="10" x2="65" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#DBEAFE"/><stop offset="1" stop-color="#90CAF9"/></linearGradient></defs>
+      </svg>
+      <h3 class="product-name">U CLEAN</h3>
+      <p class="product-tagline">Effortless Pool Cleaning, Day & Night</p>
+      <p class="product-desc">The flagship robot continuously circulates to vacuum debris and filter impurities — keeping your pool clean with zero manual effort.</p>
+      <ul class="features-list">
+        <li>Fully automated vacuum & filtration</li>
+        <li>24/7 continuous operation</li>
+        <li>Removes dirt, leaves & impurities</li>
+        <li>Proven, durable reliability</li>
+      </ul>
+      <div class="card-price">
+        <p class="price-label">Starting from</p>
+        <p class="price-value">$999</p>
+        <p class="price-note">Best-value entry into automation</p>
+      </div>
+      <a href="#contact" class="card-cta">Get a Quote</a>
+    </div>
+
+    <!-- U STAB -->
+    <div class="product-card featured reveal">
+      <span class="card-number">02</span>
+      <span class="card-badge badge-smart">Smart</span>
+      <svg class="card-robot-icon" viewBox="0 0 80 55" fill="none">
+        <rect x="15" y="10" width="50" height="28" rx="7" fill="url(#sr1)"/>
+        <rect x="8" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <rect x="52" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <rect x="22" y="14" width="15" height="10" rx="2" fill="#1565C0" opacity="0.6"/>
+        <rect x="43" y="14" width="15" height="10" rx="2" fill="#29B6F6" opacity="0.7"/>
+        <text x="24" y="22" font-size="6" fill="white" font-family="sans-serif" font-weight="bold">pH</text>
+        <defs><linearGradient id="sr1" x1="15" y1="10" x2="65" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#BFDBFE"/><stop offset="1" stop-color="#29B6F6"/></linearGradient></defs>
+      </svg>
+      <h3 class="product-name">U STAB</h3>
+      <p class="product-tagline">Perfect Water Balance, Automatically</p>
+      <p class="product-desc">Dual-container technology auto-regulates pH levels to prevent algae and bacteria — no manual testing, no guesswork, ever.</p>
+      <ul class="features-list">
+        <li>Automatic pH monitoring & correction</li>
+        <li>Prevents algae & bacterial growth</li>
+        <li>Dual acid/base container system</li>
+        <li>Eliminates chemical handling</li>
+      </ul>
+      <div class="card-price">
+        <p class="price-label">Starting from</p>
+        <p class="price-value">$1,499</p>
+        <p class="price-note">Advanced water chemistry control</p>
+      </div>
+      <a href="#contact" class="card-cta">Get a Quote</a>
+    </div>
+
+    <!-- U HEAT -->
+    <div class="product-card reveal">
+      <span class="card-number">03</span>
+      <span class="card-badge badge-premium">Premium</span>
+      <svg class="card-robot-icon" viewBox="0 0 80 55" fill="none">
+        <rect x="15" y="10" width="50" height="28" rx="7" fill="url(#hr1)"/>
+        <rect x="8" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <rect x="52" y="30" width="20" height="8" rx="4" fill="#0D3B6E"/>
+        <rect x="22" y="15" width="36" height="12" rx="3" fill="rgba(13,59,110,0.08)"/>
+        <text x="30" y="24" font-size="7" fill="#0369A1" font-family="sans-serif" font-weight="bold">28°C</text>
+        <path d="M30 8 Q33 5 36 8" stroke="#29B6F6" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <path d="M38 8 Q41 5 44 8" stroke="#29B6F6" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <defs><linearGradient id="hr1" x1="15" y1="10" x2="65" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs>
+      </svg>
+      <h3 class="product-name">U HEAT</h3>
+      <p class="product-tagline">Smart Temperature Control for Maximum Comfort</p>
+      <p class="product-desc">The most advanced robot monitors and regulates pool temperature automatically — more economical than traditional heaters.</p>
+      <ul class="features-list">
+        <li>Automatic temperature monitoring</li>
+        <li>More energy-efficient than heaters</li>
+        <li>Easy installation & low maintenance</li>
+        <li>Enhanced comfort all season</li>
+      </ul>
+      <div class="card-price">
+        <p class="price-label">Starting from</p>
+        <p class="price-value">$2,199</p>
+        <p class="price-note">Next-gen thermal management</p>
+      </div>
+      <a href="#contact" class="card-cta">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-header">
+    <p class="section-label reveal">The Process</p>
+    <h2 class="section-title reveal">Deploy. Relax.<br>Repeat.</h2>
+  </div>
+  <div class="how-steps">
+    <div class="step reveal"><div class="step-num">1</div><h3>Choose Your Robot</h3><p>Pick the product that matches your pool maintenance needs — from simple cleaning to full smart management.</p></div>
+    <div class="step reveal"><div class="step-num">2</div><h3>Quick Install</h3><p>Easy setup with no specialist required. Our robots are designed for fast, hassle-free installation.</p></div>
+    <div class="step reveal"><div class="step-num">3</div><h3>Auto Activate</h3><p>Your robot begins working immediately — sensing conditions, taking action, keeping your pool optimal.</p></div>
+    <div class="step reveal"><div class="step-num">4</div><h3>Enjoy Your Pool</h3><p>No monitoring needed. No manual effort. Just dive in and enjoy crystal-clear water, every time.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <p class="cta-label reveal">Ready to Upgrade?</p>
+    <h2 class="cta-title reveal">Your Pool Deserves<br><span class="accent2">Smarter Tech.</span></h2>
+    <p class="cta-sub reveal">Join pool owners who've made the switch to full automation. No more manual testing. No more guesswork.</p>
+    <div class="cta-actions reveal">
+      <a href="mailto:info@miycleantech.com" class="btn-white">Request a Quote</a>
+      <a href="#products" class="btn-ghost-white">Compare Products</a>
+    </div>
+    <p class="reveal" style="margin-top:48px;font-size:12px;color:rgba(255,255,255,0.28);letter-spacing:2px;">www.miycleantech.com &nbsp;·&nbsp; info@miycleantech.com</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;background:linear-gradient(135deg,#fff,#29B6F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;display:block;">MIY</span>
+        <span style="font-size:11px;letter-spacing:3px;color:#90CAF9;text-transform:uppercase;display:block;">CleanTech</span>
+      </div>
+      <p class="footer-tagline">Smart cleaning for smarter pools</p>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-col"><h4>Products</h4><ul><li><a href="#products">U CLEAN Robot</a></li><li><a href="#products">U STAB Robot</a></li><li><a href="#products">U HEAT Robot</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Technology</a></li><li><a href="#">Partners</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@miycleantech.com">info@miycleantech.com</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Support</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 MIY CleanTech. All rights reserved.</p>
+    <div class="footer-socials"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  document.querySelectorAll('.pillars, .products-grid, .how-steps').forEach(c => c.querySelectorAll('.reveal').forEach((ch, i) => ch.style.transitionDelay = `${i*0.12}s`));
+</script>
+</body>
+</html>
